@@ -1,6 +1,7 @@
 from typing import Annotated
 from typing import Optional
 import json
+from pathlib import Path
 
 from fastapi import (
     APIRouter,
@@ -145,6 +146,63 @@ def verify_workspace_owner(
         )
 
     return workspace
+
+
+@router.get("/chat/images/{message_id}")
+def get_chat_generated_image(
+    message_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    record = (
+        db.query(ConversationMessage, Conversation.workspace_id)
+        .join(Conversation, ConversationMessage.conversation_id == Conversation.id)
+        .filter(
+            ConversationMessage.id == message_id,
+            ConversationMessage.message_type == "image",
+            Conversation.user_id == current_user.id,
+        )
+        .first()
+    )
+
+    if record is None:
+        raise HTTPException(status_code=404, detail="Image not found.")
+
+    message, workspace_id = record
+
+    if workspace_id is None:
+        raise HTTPException(status_code=404, detail="Image not found.")
+
+    verify_workspace_owner(db, workspace_id, current_user)
+
+    prefix = "/uploads/generated_images/"
+    if not message.image_url or not message.image_url.startswith(prefix):
+        raise HTTPException(status_code=404, detail="Image not found.")
+
+    relative_path = message.image_url[len(prefix):]
+    parts = Path(relative_path).parts
+
+    if (
+        len(parts) != 3
+        or parts[0] != "workspace_{}".format(workspace_id)
+        or not parts[1].startswith("session_")
+        or not parts[2].startswith("image_")
+        or not parts[2].endswith(".png")
+    ):
+        raise HTTPException(status_code=404, detail="Image not found.")
+
+    root = Path("uploads/generated_images").resolve()
+    file_path = (root / relative_path).resolve()
+
+    if root not in file_path.parents or not file_path.is_file():
+        raise HTTPException(status_code=404, detail="Image not found.")
+
+    return FileResponse(
+        path=str(file_path),
+        media_type="image/png",
+        filename=parts[2],
+    )
+
 
 # ==========================================================
 # REQUEST SCHEMAS
@@ -414,6 +472,19 @@ async def generate_or_edit_image(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    verify_workspace_owner(
+        db=db,
+        workspace_id=workspace_id,
+        current_user=current_user,
+    )
+
+    if (
+        not session_id
+        or len(session_id) > 100
+        or not all(c.isalnum() or c in "_-" for c in session_id)
+    ):
+        raise HTTPException(status_code=400, detail="Invalid session ID.")
+
     # ------------------------------------------------------
     # Get existing conversation
     # ------------------------------------------------------
@@ -431,6 +502,11 @@ async def generate_or_edit_image(
             workspace_id=workspace_id,
             session_id=session_id,
         )
+    elif conversation.workspace_id != workspace_id:
+        raise HTTPException(
+            status_code=403,
+            detail="Conversation does not belong to this workspace.",
+        )
 
     # ------------------------------------------------------
     # Save user prompt
@@ -444,14 +520,7 @@ async def generate_or_edit_image(
         message_type="text",
     )
 
-    verify_workspace_owner(
-        db=db,
-        workspace_id=workspace_id,
-        current_user=current_user,
-    )
-     
-    
-    # ------------------------------------------------------
+# ------------------------------------------------------
     # Image generation
     # ------------------------------------------------------
 

@@ -271,12 +271,16 @@ class VectorService:
 
     @staticmethod
     def delete_document_vectors(
+        workspace_id: int,
         document_db_id: int,
     ):
 
         results = collection.get(
             where={
-                "document_id": document_db_id
+                "$and": [
+                    {"workspace_id": workspace_id},
+                    {"document_id": document_db_id},
+                ]
             }
         )
 

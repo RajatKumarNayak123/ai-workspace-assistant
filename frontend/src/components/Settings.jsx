@@ -95,7 +95,7 @@ const settingsItems = [
 ];
 
 
-export default function Settings() {
+export default function Settings({ workspaceId }) {
     const router = useRouter();
     // =====================================================
     // AI CONFIGURATION STATE
@@ -256,6 +256,7 @@ export default function Settings() {
     // =====================================================
 
     const loadDocuments = async () => {
+        if (!workspaceId) { setDocuments([]); setDataLoading(false); return; }
 
         try {
 
@@ -264,7 +265,7 @@ export default function Settings() {
             setDataSuccess("");
 
             const response = await api.get(
-                "/workspaces/1/documents"
+                `/workspaces/${workspaceId}/documents`
             );
 
             setDocuments(
@@ -300,6 +301,7 @@ export default function Settings() {
     // =====================================================
 
     const handleDeleteDocument = async (documentId) => {
+        if (!workspaceId) return;
 
         try {
 
@@ -308,7 +310,7 @@ export default function Settings() {
             setDataSuccess("");
 
             await api.delete(
-                `/workspaces/1/documents/${documentId}`
+                `/workspaces/${workspaceId}/documents/${documentId}`
             );
 
             setDocuments((previous) =>
@@ -657,11 +659,12 @@ export default function Settings() {
     // =====================================================
 
     const handleSaveAI = async () => {
+        if (!workspaceId) return;
 
         try {
 
             const response = await api.put(
-                "/workspaces/1/settings/ai",
+                `/workspaces/${workspaceId}/settings/ai`,
                 {
                     model: aiModel,
                     temperature: temperature,
@@ -712,6 +715,7 @@ export default function Settings() {
 // =====================================================
 
     const loadChatSettings = async () => {
+        if (!workspaceId) { setChatLoading(false); return; }
 
         try {
 
@@ -720,7 +724,7 @@ export default function Settings() {
             setChatSaved(false);
 
             const response = await api.get(
-                "/workspaces/1/settings/chat"
+                `/workspaces/${workspaceId}/settings/chat`
             );
 
             const data = response.data;
@@ -761,6 +765,7 @@ export default function Settings() {
 // =====================================================
 
     const loadRagSettings = async () => {
+        if (!workspaceId) { setRagLoading(false); return; }
 
         try {
 
@@ -769,7 +774,7 @@ export default function Settings() {
             setRagSaved(false);
 
             const response = await api.get(
-                "/workspaces/1/settings/rag"
+                `/workspaces/${workspaceId}/settings/rag`
             );
 
             const data = response.data;
@@ -860,6 +865,7 @@ export default function Settings() {
 // =====================================================
 
     const handleSaveChat = async () => {
+        if (!workspaceId) return;
 
         try {
 
@@ -868,7 +874,7 @@ export default function Settings() {
             setChatError("");
 
             const response = await api.put(
-                "/workspaces/1/settings/chat",
+                `/workspaces/${workspaceId}/settings/chat`,
                 chatSettings
             );
 
@@ -916,6 +922,7 @@ export default function Settings() {
 // =====================================================
 
     const handleSaveRag = async () => {
+        if (!workspaceId) return;
 
         try {
 
@@ -924,7 +931,7 @@ export default function Settings() {
             setRagError("");
 
             const response = await api.put(
-                "/workspaces/1/settings/rag",
+                `/workspaces/${workspaceId}/settings/rag`,
                 ragSettings
             );
 
@@ -980,6 +987,16 @@ export default function Settings() {
         }
 
     };
+
+    useEffect(() => {
+        if (!workspaceId) {
+            setDocuments([]);
+            return;
+        }
+        if (activeSetting === "data") loadDocuments();
+        if (activeSetting === "chat") loadChatSettings();
+        if (activeSetting === "rag") loadRagSettings();
+    }, [workspaceId]);
 
     // =====================================================
     // LOAD NOTIFICATION PREFERENCES

@@ -175,8 +175,9 @@ class DocumentService:
 
         deleted_vectors = (
             VectorService.delete_document_vectors(
-                document.id
-            )
+                    document.workspace_id,
+                    document.id
+                )
         )
 
     # ------------------------------------------
@@ -248,29 +249,6 @@ class DocumentService:
         print("=" * 80)
         print("DELETE ALL USER DOCUMENTS DEBUG")
         print(f"Current User ID : {user_id}")
-        print("=" * 80)
-
-    # ======================================================
-    # 1. GET ALL WORKSPACES
-    # ======================================================
-
-        workspaces = (
-            db.query(Workspace)
-            .all()
-        )
-
-        print("=" * 80)
-        print("ALL WORKSPACES")
-        print(f"Total Workspaces : {len(workspaces)}")
-
-        for workspace in workspaces:
-
-            print(
-                f"Workspace ID: {workspace.id} | "
-                f"Name: {workspace.name} | "
-                f"Owner ID: {workspace.owner_id}"
-            )
-
         print("=" * 80)
 
     # ======================================================
@@ -349,6 +327,7 @@ class DocumentService:
 
             deleted_vectors = (
                 VectorService.delete_document_vectors(
+                    document.workspace_id,
                     document.id
                 )
             )

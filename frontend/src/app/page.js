@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import api from "../services/api";
 import RetrievalMetrics from "../components/RetrievalMetrics";
 import Sidebar from "../components/Sidebar";
@@ -20,6 +20,7 @@ function HomeContent() {
     // ACTIVE SECTION
     // ==========================================
     const searchParams = useSearchParams();
+    const router = useRouter();
     // ==========================================
     // SELECTED GEMINI MODEL
     // ==========================================
@@ -81,12 +82,14 @@ function HomeContent() {
             localStorage.getItem("current_user");
 
 
-        if (!currentUserRaw) {
+        const accessToken = localStorage.getItem("access_token");
 
-            console.warn(
-                "No logged-in user found."
-            );
+        if (!currentUserRaw || !accessToken) {
 
+            console.warn("No valid login session found.");
+
+            setWorkspacesLoading(false);
+            router.replace("/login");
             return;
 
         }
@@ -107,6 +110,8 @@ function HomeContent() {
                 error
             );
 
+            setWorkspacesLoading(false);
+            router.replace("/login");
             return;
 
         }
@@ -122,10 +127,10 @@ function HomeContent() {
 
         if (!userId) {
 
-            console.error(
-                "Current user ID is missing."
-            );
+            console.error("Current user ID is missing.");
 
+            setWorkspacesLoading(false);
+            router.replace("/login");
             return;
 
         }

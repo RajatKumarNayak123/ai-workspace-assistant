@@ -274,53 +274,69 @@ const ChatMessage = memo(function ChatMessage({
 }) {
 
     const downloadGeneratedImage = async (
-        imageUrl,
+        messageId,
         imagePrompt
     ) => {
         try {
-            const fullUrl =
-                imageUrl?.startsWith("http")
-                    ? imageUrl
-                    : `${api.defaults.baseURL}${imageUrl}`;
+            const response = await api.get(
+                `/chat/images/${messageId}`,
+                { responseType: "blob" }
+            );
 
-            const response = await fetch(fullUrl);
-
-            if (!response.ok) {
-                throw new Error(
-                    "Failed to download image."
-                );
-            }
-
-            const blob = await response.blob();
-
-            const blobUrl =
-                window.URL.createObjectURL(blob);
-
-            const link =
-                document.createElement("a");
+            const blobUrl = window.URL.createObjectURL(response.data);
+            const link = document.createElement("a");
 
             link.href = blobUrl;
-
-            link.download =
-                imagePrompt
-                    ? `generated-image-${Date.now()}.png`
-                    : `generated-image.png`;
+            link.download = imagePrompt
+                ? `generated-image-${Date.now()}.png`
+                : "generated-image.png";
 
             document.body.appendChild(link);
-
             link.click();
-
             document.body.removeChild(link);
 
             window.URL.revokeObjectURL(blobUrl);
-
         } catch (error) {
-            console.error(
-                "Image download failed:",
-                error
-            );
+            console.error("Image download failed:", error);
         }
     };
+
+    const [generatedImageUrl, setGeneratedImageUrl] = useState(null);
+
+    useEffect(() => {
+        let cancelled = false;
+        let objectUrl = null;
+
+        setGeneratedImageUrl(null);
+
+        if (
+            message.message_type !== "image" ||
+            !message.id
+        ) {
+            return () => {
+                cancelled = true;
+            };
+        }
+
+        api.get(
+            `/chat/images/${message.id}`,
+            { responseType: "blob" }
+        ).then((response) => {
+            if (cancelled) return;
+
+            objectUrl = window.URL.createObjectURL(response.data);
+            setGeneratedImageUrl(objectUrl);
+        }).catch((error) => {
+            console.error("Image loading failed:", error);
+        });
+
+        return () => {
+            cancelled = true;
+            if (objectUrl) {
+                window.URL.revokeObjectURL(objectUrl);
+            }
+        };
+    }, [message.id, message.message_type, message.image_url]);
 
     const isUser =
         message.role === "user";
@@ -411,11 +427,7 @@ const ChatMessage = memo(function ChatMessage({
                             <div className="generated-image-container">
 
                                 <img
-                                    src={
-                                        message.image_url?.startsWith("http")
-                                            ? message.image_url
-                                            : `${api.defaults.baseURL}${message.image_url}`
-                                    }
+                                    src={generatedImageUrl || undefined}
                                     alt={
                                         message.image_prompt ||
                                         "Generated image"
@@ -428,7 +440,7 @@ const ChatMessage = memo(function ChatMessage({
                                         className="generated-image-download"
                                         onClick={() =>
                                             downloadGeneratedImage(
-                                                message.image_url,
+                                                message.id,
                                                 message.image_prompt
                                             )
                                         }
@@ -2365,12 +2377,14 @@ export default function ChatWindow({
                                             setAttachmentMenuOpen(false);
                                         }}
                                     >
-                                        <span>🎨</span>
+                                        <span className="menu-icon">
+                                            🎨
+                                        </span>
 
-                                        <div>
+                                        <span>
                                             <strong>Generate Image</strong>
                                             <small>Create an image from your prompt</small>
-                                        </div>
+                                        </span>
                                     </button>
 
 

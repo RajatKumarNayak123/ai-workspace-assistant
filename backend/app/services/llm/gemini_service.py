@@ -32,6 +32,7 @@ class GeminiService(BaseLLMService):
                     model=selected_model,
                     google_api_key=settings.GOOGLE_API_KEY,
                     temperature=settings.GEMINI_TEMPERATURE,
+                    thinking_level="low",
                     max_retries=0,
                     # Gemini/LangChain automatic retry disabled.
                     # Retry/error handling is controlled by this service.

@@ -6,7 +6,6 @@ from app.core.exception_handler.global_exception_handler import register_global_
 from app.core.request_logger import RequestLoggingMiddleware
 from app.core.exceptions.business_exception import BusinessException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from app.core.exception_handler.business_exception_handler import (
     business_exception_handler,
 )
@@ -16,11 +15,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-app.mount(
-    "/uploads",
-    StaticFiles(directory="uploads"),
-    name="uploads",
-)
 
 app.add_middleware(
     CORSMiddleware,

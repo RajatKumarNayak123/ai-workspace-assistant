@@ -48,6 +48,16 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 18px;
+
+    max-height: 420px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.documents-grid::-webkit-scrollbar {
+    display: none;
 }
 
 .document-card {

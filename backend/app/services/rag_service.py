@@ -171,78 +171,96 @@ class RagService:
         question: str,
         chunks: list,
     ):
-        """
-        Preserve chunks containing explicitly requested factual
-        fields such as email addresses and phone numbers.
-
-        This is a lightweight retrieval safeguard. It does not
-        call the LLM and does not replace vector/BM25/RRF retrieval.
-        """
+        """Preserve explicitly requested email, phone, and education facts."""
 
         if not question or not chunks:
             return []
 
         normalized = question.lower()
 
-        requested_email = (
-            "email" in normalized
-            or "e-mail" in normalized
-        )
+        requested_email = "email" in normalized or "e-mail" in normalized
 
         requested_phone = any(
             phrase in normalized
             for phrase in (
-                "phone",
-                "phone number",
-                "mobile",
-                "mobile number",
-                "contact number",
-                "contact no",
+                "phone", "phone number", "mobile",
+                "mobile number", "contact number", "contact no",
             )
         )
 
-        if not requested_email and not requested_phone:
-            return []
+        requested_education = any(
+            phrase in normalized
+            for phrase in (
+                "qualification", "education", "educational background",
+                "academic background", "academic history", "degree",
+                "graduation", "graduate", "diploma", "matriculation",
+                "university", "college", "schooling",
+                "what did the candidate study",
+                "what has the candidate studied",
+            )
+        )
 
-        results = []
+        if not (requested_email or requested_phone or requested_education):
+            return []
 
         email_pattern = re.compile(
             r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}",
             re.IGNORECASE,
         )
-
         phone_pattern = re.compile(
             r"(?<!\d)(?:\+?\d[\d\s().-]{7,}\d)(?!\d)"
         )
+        credential_pattern = re.compile(
+            r"\b(?:b[\s.-]*tech|b[\s.-]*e|b[\s.-]*sc|"
+            r"b[\s.-]*com|b[\s.-]*a|bca|bba|"
+            r"m[\s.-]*tech|m[\s.-]*e|m[\s.-]*sc|"
+            r"m[\s.-]*com|mba|mca|ph[\s.-]*d|"
+            r"bachelor(?:'s)?|master(?:'s)?|diploma|"
+            r"matric(?:ulation)?|higher secondary|senior secondary|"
+            r"10th|12th|ssc|hsc|iti|doctorate)\b",
+            re.IGNORECASE,
+        )
+        education_heading_pattern = re.compile(
+            r"^\s*(?:education(?:\s*&\s*training|\s+and\s+training)?|"
+            r"academic qualifications?|qualifications|"
+            r"educational background|academic background)\s*$",
+            re.IGNORECASE | re.MULTILINE,
+        )
+
+        education_document_ids = set()
+
+        if requested_education:
+            for chunk in chunks:
+                text = chunk.get("text", "")
+                document_id = chunk.get("document_id")
+
+                if (
+                    document_id is not None
+                    and education_heading_pattern.search(text)
+                ):
+                    education_document_ids.add(document_id)
+
+        results = []
 
         for chunk in chunks:
-
-            chunk_text = chunk.get(
-                "text",
-                "",
-            )
-
+            chunk_text = chunk.get("text", "")
             if not chunk_text:
                 continue
 
-            has_email = (
-                requested_email
-                and email_pattern.search(
-                    chunk_text
-                )
+            has_email = requested_email and bool(
+                email_pattern.search(chunk_text)
+            )
+            has_phone = requested_phone and bool(
+                phone_pattern.search(chunk_text)
+            )
+            has_education = (
+                requested_education
+                and chunk.get("document_id") in education_document_ids
+                and bool(credential_pattern.search(chunk_text))
             )
 
-            has_phone = (
-                requested_phone
-                and phone_pattern.search(
-                    chunk_text
-                )
-            )
-
-            if has_email or has_phone:
-                results.append(
-                    chunk.copy()
-                )
+            if has_email or has_phone or has_education:
+                results.append(chunk.copy())
 
         return results
 
