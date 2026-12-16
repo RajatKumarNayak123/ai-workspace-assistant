@@ -11,6 +11,7 @@ import {
     EyeOff,
     Loader2,
 } from "lucide-react";
+import { API_BASE_URL } from "../../services/apiBase.js";
 
 
 export default function ForgotPasswordPage() {
@@ -91,7 +92,7 @@ export default function ForgotPasswordPage() {
 
 
             const response = await fetch(
-                "http://52.66.236.4:8000/forgot-password/request",
+                `${API_BASE_URL}/forgot-password/request`,
                 {
                     method: "POST",
 
@@ -180,7 +181,7 @@ export default function ForgotPasswordPage() {
 
 
             const response = await fetch(
-                "http://52.66.236.4:8000/forgot-password/verify-otp",
+                `${API_BASE_URL}/forgot-password/verify-otp`,
                 {
                     method: "POST",
 
@@ -277,7 +278,7 @@ export default function ForgotPasswordPage() {
 
 
             const response = await fetch(
-                "http://52.66.236.4:8000/forgot-password/resend-otp",
+                `${API_BASE_URL}/forgot-password/resend-otp`,
                 {
                     method: "POST",
 
@@ -368,7 +369,7 @@ export default function ForgotPasswordPage() {
 
 
             const response = await fetch(
-                "http://52.66.236.4:8000/forgot-password/reset",
+                `${API_BASE_URL}/forgot-password/reset`,
                 {
                     method: "POST",
 

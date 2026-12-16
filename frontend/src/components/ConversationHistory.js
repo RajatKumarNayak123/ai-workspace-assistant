@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "./ConversationHistory.css";
+import { API_BASE_URL } from "../services/apiBase.js";
 
 export default function ConversationHistory({ sessionId }) {
 
@@ -27,7 +28,7 @@ export default function ConversationHistory({ sessionId }) {
                 console.log("TOKEN BEFORE HISTORY REQUEST:", token);
 
                 const response = await fetch(
-                    `http://52.66.236.4:8000/chat/history/${sessionId}`,
+                    `${API_BASE_URL}/chat/history/${sessionId}`,
                     {
                         method: "GET",
                         headers: {

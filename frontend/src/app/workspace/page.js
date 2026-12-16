@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import "./login.css";
+import { API_BASE_URL } from "../../services/apiBase.js";
 
 export default function LoginPage() {
 
@@ -42,7 +43,7 @@ export default function LoginPage() {
             setLoading(true);
 
             const response = await fetch(
-                "http://52.66.236.4:8000/login",
+                `${API_BASE_URL}/login`,
                 {
                     method: "POST",
 

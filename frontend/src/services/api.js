@@ -1,7 +1,8 @@
 import axios from "axios";
+import { API_BASE_URL } from "./apiBase.js";
 
 const api = axios.create({
-    baseURL: "http://52.66.236.4:8000",
+    baseURL: API_BASE_URL,
 });
 
 // ==========================================

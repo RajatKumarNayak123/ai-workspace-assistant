@@ -12,6 +12,7 @@ import {
     Loader2,
     ArrowLeft,
 } from "lucide-react";
+import { API_BASE_URL } from "../services/apiBase.js";
 
 export default function RegisterForm() {
 
@@ -91,7 +92,7 @@ export default function RegisterForm() {
             // -----------------------------------------
 
             const response = await fetch(
-                "http://52.66.236.4:8000/register",
+                `${API_BASE_URL}/register`,
                 {
                     method: "POST",
 

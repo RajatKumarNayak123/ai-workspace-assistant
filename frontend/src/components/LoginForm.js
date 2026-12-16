@@ -11,6 +11,7 @@ import {
     Eye,
     EyeOff,
 } from "lucide-react";
+import { API_BASE_URL } from "../services/apiBase.js";
 
 export default function LoginForm() {
 
@@ -52,7 +53,7 @@ export default function LoginForm() {
 
 
             const response = await fetch(
-                "http://52.66.236.4:8000/login",
+                `${API_BASE_URL}/login`,
                 {
                     method: "POST",
 

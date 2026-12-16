@@ -15,8 +15,9 @@ import {
 } from "lucide-react";
 
 import "./RetrievalMetrics.css";
+import { API_BASE_URL } from "../services/apiBase.js";
 
-const API_BASE_URL = "http://52.66.236.4:8000";
+
 
 export default function RetrievalMetrics({workspaceId,}) {
 

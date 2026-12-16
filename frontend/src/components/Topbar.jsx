@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import "./Topbar.css";
+import { API_BASE_URL } from "../services/apiBase.js";
 
 
 export default function Topbar({
@@ -228,7 +229,7 @@ export default function Topbar({
 
 
             const response = await fetch(
-                "http://52.66.236.4:8000/login",
+                `${API_BASE_URL}/login`,
                 {
                     method: "POST",
 
@@ -421,7 +422,7 @@ export default function Topbar({
             }
 
             const response = await fetch(
-                "http://52.66.236.4:8000/me/notifications/list",
+                `${API_BASE_URL}/me/notifications/list`,
                 {
                     method: "GET",
                     headers: {
@@ -505,7 +506,7 @@ export default function Topbar({
                     );
 
                 const response = await fetch(
-                    `http://52.66.236.4:8000/me/notifications/${notification.id}/read`,
+                    `${API_BASE_URL}/me/notifications/${notification.id}/read`,
                     {
                         method: "PUT",
 
@@ -569,7 +570,7 @@ export default function Topbar({
                 );
 
             const response = await fetch(
-                "http://52.66.236.4:8000/me/notifications/read-all",
+                `${API_BASE_URL}/me/notifications/read-all`,
                 {
                     method: "PUT",
 
@@ -644,7 +645,7 @@ export default function Topbar({
 
 
             const response = await fetch(
-                `http://52.66.236.4:8000/search?q=${encodeURIComponent(
+                `${API_BASE_URL}/search?q=${encodeURIComponent(
                     value
                 )}`,
                 {
@@ -727,7 +728,7 @@ export default function Topbar({
 
 
             const response = await fetch(
-                `http://52.66.236.4:8000/workspaces/${document.workspace_id}/documents/${document.id}/preview`,
+                `${API_BASE_URL}/workspaces/${document.workspace_id}/documents/${document.id}/preview`,
                 {
                     method: "GET",
 
