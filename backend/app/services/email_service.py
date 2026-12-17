@@ -1,4 +1,5 @@
 import smtplib
+import ssl
 from email.message import EmailMessage
 
 from app.config.settings import settings
@@ -21,12 +22,12 @@ class EmailService:
 
         message.set_content(body)
 
-        with smtplib.SMTP(
+        with smtplib.SMTP_SSL(
             settings.SMTP_HOST,
             settings.SMTP_PORT,
+            context=ssl.create_default_context(),
+            timeout=20,
         ) as server:
-
-            server.starttls()
 
             server.login(
                 settings.SMTP_EMAIL,

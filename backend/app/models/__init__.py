@@ -11,3 +11,4 @@ from app.models.workspace_chat_settings import WorkspaceChatSettings
 from app.models.notification import Notification
 from app.models.notification_preferences import NotificationPreferences
 from app.models.user_session import UserSession
+from app.models.signup_otp import SignupOTP

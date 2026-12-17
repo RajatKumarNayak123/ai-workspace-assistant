@@ -46,3 +46,16 @@ class ChangePasswordRequest(BaseModel):
     new_password: str = Field(
         min_length=8
     )
+
+class SignupOTPVerifyRequest(BaseModel):
+    email: EmailStr
+    otp: str = Field(
+        ...,
+        min_length=6,
+        max_length=6,
+        pattern=r"^\d{6}$",
+    )
+
+
+class SignupOTPResendRequest(BaseModel):
+    email: EmailStr

@@ -47,6 +47,8 @@ from app.schemas.user import (
     UserLoginRequest,
     RefreshTokenRequest,
     ChangePasswordRequest,
+    SignupOTPVerifyRequest,
+    SignupOTPResendRequest,
 )
 
 from app.schemas.workspace import (
@@ -91,6 +93,7 @@ from app.services.query_classifier import (
     QueryIntent,
 )
 from app.services.user_service import UserService
+from app.services.signup_otp_service import SignupOTPService
 from app.services.workspace_ai_settings_service import (
     WorkspaceAISettingsService,
 )
@@ -1047,20 +1050,45 @@ def db_test():
 
 @router.post(
     "/register",
-    response_model=UserResponse,
     tags=["Users"],
 )
 def register(
     request: UserRegisterRequest,
     db: Session = Depends(get_db),
 ):
-
-    user = UserService.register(
-        db,
-        request,
+    return SignupOTPService.request_signup_otp(
+        db=db,
+        request=request,
     )
 
-    return user
+
+@router.post(
+    "/register/verify-otp",
+    tags=["Users"],
+)
+def register_verify_otp(
+    request: SignupOTPVerifyRequest,
+    db: Session = Depends(get_db),
+):
+    return SignupOTPService.verify_otp(
+        db=db,
+        email=request.email,
+        otp=request.otp,
+    )
+
+
+@router.post(
+    "/register/resend-otp",
+    tags=["Users"],
+)
+def register_resend_otp(
+    request: SignupOTPResendRequest,
+    db: Session = Depends(get_db),
+):
+    return SignupOTPService.resend_otp(
+        db=db,
+        email=request.email,
+    )
 
 
 # ==========================================================
