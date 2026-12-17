@@ -1314,3 +1314,182 @@
 .generated-image-download svg {
     flex-shrink: 0;
 }
+
+/* APPEARANCE SETTINGS: CHAT THEME SUPPORT */
+html[data-theme="light"] .chat-window,
+html[data-theme="light"] .chat-messages {
+    background: var(--background-color, #f8fafc);
+    color: #0f172a;
+}
+
+html[data-theme="light"] .message-card,
+html[data-theme="light"] .typing-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #0f172a;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, .07);
+}
+
+html[data-theme="light"] .message-card p,
+html[data-theme="light"] .message-card ul,
+html[data-theme="light"] .message-card li,
+html[data-theme="light"] .markdown-body,
+html[data-theme="light"] .markdown-body strong,
+html[data-theme="light"] .markdown-body h1,
+html[data-theme="light"] .markdown-body h2,
+html[data-theme="light"] .markdown-body h3 {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .markdown-body code {
+    background: #eaf0f8;
+    color: #1d4ed8;
+}
+
+html[data-theme="light"] .markdown-body pre,
+html[data-theme="light"] .code-header {
+    background: #eef2f7;
+    color: #1e293b;
+}
+
+html[data-theme="light"] .markdown-body th {
+    background: #eaf0f8;
+    color: #0f172a;
+}
+
+html[data-theme="light"] .markdown-body th,
+html[data-theme="light"] .markdown-body td,
+html[data-theme="light"] .code-container {
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .chat-composer-wrapper {
+    background: linear-gradient(to top, #f8fafc 70%, rgba(248, 250, 252, 0));
+}
+
+html[data-theme="light"] .chat-composer {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, .12);
+}
+
+html[data-theme="light"] .chat-composer:focus-within {
+    border-color: var(--accent-color, #6366f1);
+}
+
+html[data-theme="light"] .chat-composer textarea {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .chat-composer textarea::placeholder,
+html[data-theme="light"] .composer-hint,
+html[data-theme="light"] .attachment-menu small,
+html[data-theme="light"] .attachment-size,
+html[data-theme="light"] .code-header {
+    color: #64748b;
+}
+
+html[data-theme="light"] .composer-icon-button,
+html[data-theme="light"] .attachment-menu,
+html[data-theme="light"] .attachment-card,
+html[data-theme="light"] .message-action-menu {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #1e293b;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, .12);
+}
+
+html[data-theme="light"] .attachment-menu button,
+html[data-theme="light"] .message-action-menu button {
+    color: #1e293b;
+}
+
+html[data-theme="light"] .menu-icon,
+html[data-theme="light"] .attachment-file-icon,
+html[data-theme="light"] .remove-attachment-button,
+html[data-theme="light"] .message-menu-trigger:hover,
+html[data-theme="light"] .message-menu-trigger.active {
+    background: #eef2f7;
+    color: #334155;
+}
+
+html[data-theme="light"] .attachment-name {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .attachment-menu button:hover,
+html[data-theme="light"] .message-action-menu button:hover {
+    background: #eef2f7;
+    color: #0f172a;
+}
+
+html[data-theme="light"] .message-menu-trigger,
+html[data-theme="light"] .message-action-menu button svg {
+    color: #64748b;
+}
+
+html[data-theme="light"] .citation-chip {
+    background: color-mix(in srgb, var(--accent-color, #6366f1) 8%, white);
+    border-color: color-mix(in srgb, var(--accent-color, #6366f1) 45%, white);
+    color: color-mix(in srgb, var(--accent-color, #6366f1) 82%, #0f172a);
+}
+
+html[data-theme="light"] .chat-messages::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+}
+
+html[data-theme="light"] .chat-messages::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color, #6366f1);
+}
+
+html[data-theme="light"] .generated-image-download {
+    border-color: #cbd5e1;
+    color: #334155;
+}
+
+html[data-theme="light"] .generated-image-download:hover {
+    background: #eef2f7;
+    border-color: #94a3b8;
+}
+
+html[data-theme="light"] .hljs {
+    background: #eef2f7;
+    color: #1e293b;
+}
+
+html[data-theme="light"] .send-button {
+    background: var(--accent-color, #6366f1);
+}
+
+html[data-theme="light"] .user-card {
+    background: var(--accent-color, #6366f1);
+    color: #ffffff;
+}
+
+/* Density also controls chat spacing. */
+html[data-density="compact"] .chat-messages {
+    padding-top: 18px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+html[data-density="compact"] .message-card {
+    padding: 16px;
+}
+
+html[data-density="compact"] .user-message {
+    margin: 18px 0;
+}
+
+html[data-density="compact"] .chat-composer textarea {
+    min-height: 48px;
+    padding-top: 12px;
+}
+
+html[data-density="comfortable"] .chat-messages {
+    padding-top: 28px;
+}
+
+html[data-density="comfortable"] .message-card {
+    padding: 24px;
+}

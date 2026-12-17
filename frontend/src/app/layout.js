@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,6 +23,21 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <Script id="appearance-preload" strategy="beforeInteractive">{`(function () {
+        try {
+          var saved = localStorage.getItem("ai_workspace_appearance_settings");
+          var settings = saved ? JSON.parse(saved) : {};
+          var root = document.documentElement;
+          root.setAttribute("data-theme", settings.theme || "dark");
+          root.setAttribute("data-accent", settings.accentColor || "default");
+          root.setAttribute("data-density", settings.density || "comfortable");
+        } catch (error) {
+          var root = document.documentElement;
+          root.setAttribute("data-theme", "dark");
+          root.setAttribute("data-accent", "default");
+          root.setAttribute("data-density", "comfortable");
+        }
+      })();`}</Script>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
