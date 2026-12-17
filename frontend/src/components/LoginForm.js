@@ -102,6 +102,43 @@ export default function LoginForm() {
                 "current_user",
                 JSON.stringify(data.user)
             );
+
+            // Apply the logged-in account's own Appearance settings
+            const identity =
+                data.user?.id ??
+                data.user?.email?.trim()?.toLowerCase();
+
+            const appearanceKey = identity != null
+                ? `ai_workspace_appearance_settings_user_${identity}`
+                : null;
+
+            let appearance = {
+                theme: "dark",
+                accentColor: "default",
+                density: "comfortable",
+            };
+
+            if (appearanceKey) {
+                try {
+                    const saved = localStorage.getItem(appearanceKey);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        appearance = {
+                            theme: parsed.theme || "dark",
+                            accentColor: parsed.accentColor || "default",
+                            density: parsed.density || "comfortable",
+                        };
+                    }
+                } catch (error) {
+                    console.error("Failed to restore account Appearance:", error);
+                }
+            }
+
+            const root = document.documentElement;
+            root.setAttribute("data-theme", appearance.theme);
+            root.setAttribute("data-accent", appearance.accentColor);
+            root.setAttribute("data-density", appearance.density);
+
             window.dispatchEvent(new Event("current-user-updated"));
 
 
