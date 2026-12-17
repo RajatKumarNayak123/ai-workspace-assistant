@@ -21,7 +21,6 @@ from app.security.password import (
 )
 
 from app.config.settings import settings
-from app.database.db_test import test_database_connection
 from app.database.dependencies import get_db
 from app.database.database import SessionLocal
 from app.models.user import User
@@ -1033,14 +1032,6 @@ def health():
 # ==========================================================
 # DATABASE TEST
 # ==========================================================
-
-
-@router.get(
-    "/db-test",
-)
-def db_test():
-
-    return test_database_connection()
 
 
 # ==========================================================

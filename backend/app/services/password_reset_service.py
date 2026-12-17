@@ -257,7 +257,7 @@ class PasswordResetService:
         if last_sent_at is not None:
 
             cooldown_seconds = (
-                settings.PASSWORD_RESET_RESEND_COOLDOWN_SECONDS
+                settings.PASSWORD_RESET_OTP_COOLDOWN_SECONDS
             )
 
             elapsed_seconds = (

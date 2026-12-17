@@ -21,6 +21,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://52.66.236.4:3000",
+        "https://ai-workspace-assistant-alpha.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
