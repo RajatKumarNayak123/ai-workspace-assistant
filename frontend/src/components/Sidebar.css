@@ -865,3 +865,54 @@
     }
 
 }
+
+/* RECENT CHATS - LIGHT THEME TEXT CONTRAST FIX */
+
+/* Default / unselected conversations */
+html[data-theme="light"] .conversation-item {
+    color: #334155 !important;
+    background: transparent;
+}
+
+html[data-theme="light"] .conversation-item .conversation-title {
+    color: #334155 !important;
+}
+
+/* Hovered conversations */
+html[data-theme="light"] .conversation-item:hover {
+    color: #0f172a !important;
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .conversation-item:hover .conversation-title {
+    color: #0f172a !important;
+}
+
+/* Selected / active conversation */
+html[data-theme="light"] .conversation-item.active {
+    color: #1e40af !important;
+    background: #dbeafe !important;
+    border-color: #93c5fd !important;
+}
+
+html[data-theme="light"] .conversation-item.active .conversation-title {
+    color: #1e3a8a !important;
+    font-weight: 600;
+}
+
+/* Selected conversation while hovered */
+html[data-theme="light"] .conversation-item.active:hover,
+html[data-theme="light"] .conversation-item.active:hover .conversation-title {
+    color: #1e3a8a !important;
+    background: #bfdbfe !important;
+}
+
+/* Conversation icons */
+html[data-theme="light"] .conversation-item svg {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .conversation-item.active svg {
+    color: #1d4ed8 !important;
+}
