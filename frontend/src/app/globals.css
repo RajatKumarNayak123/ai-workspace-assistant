@@ -1477,3 +1477,22 @@ html[data-density="comfortable"] .new-chat-btn {
   padding: 12px;
   margin-bottom: 28px;
 }
+
+/* APPEARANCE FIX: RETRIEVAL METRICS CONTRAST */
+html[data-theme="light"] .metrics-title {
+    color: #0f172a !important;
+}
+
+html[data-theme="light"] .metrics-panel .metric-header {
+    color: #0f172a !important;
+}
+
+html[data-theme="light"] .metrics-panel .source-list span {
+    background: #eff6ff !important;
+    color: #1e3a8a !important;
+    border-color: #93c5fd !important;
+}
+
+html[data-theme="light"] .metrics-panel .metric-header svg {
+    color: #2563eb !important;
+}
