@@ -78,6 +78,7 @@ export default function ProfilePage() {
                     "current_user",
                     JSON.stringify(userData)
                 );
+                window.dispatchEvent(new Event("current-user-updated"));
 
             } catch (error) {
 
@@ -216,6 +217,7 @@ export default function ProfilePage() {
                 "current_user",
                 JSON.stringify(updatedUser)
             );
+            window.dispatchEvent(new Event("current-user-updated"));
 
             // Close modal
             setSaveSuccess("Profile updated successfully.");

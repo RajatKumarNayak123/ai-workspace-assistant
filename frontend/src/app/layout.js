@@ -25,7 +25,12 @@ export default function RootLayout({ children }) {
     >
       <Script id="appearance-preload" strategy="beforeInteractive">{`(function () {
         try {
-          var saved = localStorage.getItem("ai_workspace_appearance_settings");
+          var user = JSON.parse(localStorage.getItem("current_user") || "null");
+          var identity = user && (user.id != null ? user.id : (user.email || "").trim().toLowerCase());
+          var key = identity != null && identity !== ""
+            ? "ai_workspace_appearance_settings_user_" + identity
+            : null;
+          var saved = key ? localStorage.getItem(key) : null;
           var settings = saved ? JSON.parse(saved) : {};
           var root = document.documentElement;
           root.setAttribute("data-theme", settings.theme || "dark");

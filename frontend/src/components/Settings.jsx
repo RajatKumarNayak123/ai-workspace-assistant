@@ -34,6 +34,20 @@ import {
 
 import "./Settings.css";
 
+const getAppearanceStorageKey = () => {
+    try {
+        const user = JSON.parse(
+            localStorage.getItem("current_user") || "null"
+        );
+        const identity = user?.id ?? user?.email?.trim()?.toLowerCase();
+        return identity != null
+            ? `ai_workspace_appearance_settings_user_${identity}`
+            : null;
+    } catch {
+        return null;
+    }
+};
+
 
 const settingsItems = [
     {
@@ -455,10 +469,10 @@ export default function Settings({ workspaceId }) {
 
     useEffect(() => {
 
-        const savedAppearance =
-            localStorage.getItem(
-                "ai_workspace_appearance_settings"
-            ); 
+        const storageKey = getAppearanceStorageKey();
+        const savedAppearance = storageKey
+            ? localStorage.getItem(storageKey)
+            : null;
 
         let settings = {
             theme: "dark",
@@ -563,11 +577,16 @@ export default function Settings({ workspaceId }) {
 
     const handleSaveAppearance = () => {
 
+        const storageKey = getAppearanceStorageKey();
+
+        if (!storageKey) {
+            console.error("Cannot save Appearance: logged-in user not found.");
+            return;
+        }
+
         localStorage.setItem(
-            "ai_workspace_appearance_settings",
-            JSON.stringify(
-                appearanceSettings
-            )
+            storageKey,
+            JSON.stringify(appearanceSettings)
         );
 
         setAppearanceSaved(true);

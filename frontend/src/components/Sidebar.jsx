@@ -26,30 +26,6 @@ import {
 } from "lucide-react";
 
 
-const storedUser =
-    typeof window !== "undefined"
-        ? localStorage.getItem("current_user")
-        : null;
-
-let firstName = "there";
-
-if (storedUser) {
-    try {
-        const user = JSON.parse(storedUser);
-
-        firstName =
-            user?.full_name?.trim()?.split(" ")[0] ||
-            user?.name?.trim()?.split(" ")[0] ||
-            "there";
-
-    } catch (error) {
-        console.error(
-            "Failed to parse current user:",
-            error
-        );
-    }
-}
-
 const menuItems = [
     {
         id: "upload",
@@ -105,6 +81,37 @@ export default function Sidebar({
     onDeleteConversation,
 
 }) {
+
+    const [currentUser, setCurrentUser] = useState(null);
+
+    useEffect(() => {
+        const syncCurrentUser = () => {
+            try {
+                setCurrentUser(
+                    JSON.parse(localStorage.getItem("current_user") || "null")
+                );
+            } catch (error) {
+                console.error("Failed to read current user:", error);
+                setCurrentUser(null);
+            }
+        };
+
+        syncCurrentUser();
+        window.addEventListener("current-user-updated", syncCurrentUser);
+        window.addEventListener("storage", syncCurrentUser);
+
+        return () => {
+            window.removeEventListener("current-user-updated", syncCurrentUser);
+            window.removeEventListener("storage", syncCurrentUser);
+        };
+    }, []);
+
+    const displayName =
+        currentUser?.full_name?.trim() ||
+        currentUser?.name?.trim() ||
+        "User";
+    const firstName = displayName.split(/\s+/)[0];
+    const userRole = currentUser?.role || "USER";
 
     // ==========================================================
     // OPEN MENU
@@ -1052,7 +1059,7 @@ export default function Sidebar({
                     </div>
 
                     <div className="user-role">
-                        AI Developer
+                        {userRole}
                     </div>
 
                 </div>

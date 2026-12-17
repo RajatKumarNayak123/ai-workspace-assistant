@@ -102,6 +102,7 @@ export default function LoginForm() {
                 "current_user",
                 JSON.stringify(data.user)
             );
+            window.dispatchEvent(new Event("current-user-updated"));
 
 
             console.log(
