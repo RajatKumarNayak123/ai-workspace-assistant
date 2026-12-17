@@ -2123,3 +2123,77 @@
     font-size: 12px;
     line-height: 1.5;
 }
+
+
+
+/* APPEARANCE SETTINGS LIGHT THEME FIX */
+html[data-theme="light"] .settings-page {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme="light"] .settings-page h1,
+html[data-theme="light"] .settings-page h2,
+html[data-theme="light"] .settings-page h3,
+html[data-theme="light"] .settings-page strong,
+html[data-theme="light"] .settings-detail-title,
+html[data-theme="light"] .settings-section-title {
+  color: var(--text);
+}
+
+html[data-theme="light"] .settings-page p,
+html[data-theme="light"] .settings-page span,
+html[data-theme="light"] .settings-section-title p {
+  color: var(--muted);
+}
+
+html[data-theme="light"] .settings-item,
+html[data-theme="light"] .settings-form-card,
+html[data-theme="light"] .configuration-card,
+html[data-theme="light"] .settings-info,
+html[data-theme="light"] .settings-coming-soon,
+html[data-theme="light"] .appearance-option,
+html[data-theme="light"] .accent-option,
+html[data-theme="light"] .density-option {
+  background: #ffffff;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html[data-theme="light"] .appearance-option span,
+html[data-theme="light"] .accent-option,
+html[data-theme="light"] .density-option {
+  color: var(--text2);
+}
+
+html[data-theme="light"] .appearance-option:hover,
+html[data-theme="light"] .accent-option:hover,
+html[data-theme="light"] .density-option:hover {
+  background: var(--card2);
+}
+
+html[data-theme="light"] .appearance-option.selected,
+html[data-theme="light"] .accent-option.selected,
+html[data-theme="light"] .density-option.selected {
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 9%, white);
+}
+
+html[data-theme="light"] .settings-field input,
+html[data-theme="light"] .settings-field select,
+html[data-theme="light"] .settings-field textarea {
+  background: #ffffff;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html[data-theme="light"] .settings-field input::placeholder,
+html[data-theme="light"] .settings-field textarea::placeholder {
+  color: var(--muted);
+}
+
+html[data-theme="light"] .settings-save-btn {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+}
