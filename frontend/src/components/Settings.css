@@ -2197,3 +2197,55 @@ html[data-theme="light"] .settings-save-btn {
   border-color: var(--accent-color);
   color: #ffffff;
 }
+
+
+/* RAG & RETRIEVAL - LIGHT THEME CONTRAST FIX */
+html[data-theme="light"] .settings-page .settings-form-card {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .settings-page .settings-form-heading h2 {
+    color: #0f172a !important;
+}
+
+html[data-theme="light"] .settings-page .settings-form-heading p {
+    color: #475569 !important;
+}
+
+html[data-theme="light"] .settings-page .notification-toggle-row {
+    border-top-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .settings-page .notification-toggle-content h3 {
+    color: #0f172a !important;
+}
+
+html[data-theme="light"] .settings-page .notification-toggle-content p {
+    color: #475569 !important;
+}
+
+html[data-theme="light"] .settings-page .notification-toggle-icon {
+    background: #eff6ff !important;
+    border-color: #bfdbfe !important;
+    color: #2563eb !important;
+}
+
+html[data-theme="light"] .settings-page .settings-field label {
+    color: #334155 !important;
+}
+
+html[data-theme="light"] .settings-page .settings-field span {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .settings-page .settings-field input:disabled {
+    background: #f1f5f9 !important;
+    color: #64748b !important;
+    border-color: #cbd5e1 !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="light"] .settings-page .settings-toggle {
+    border-color: #cbd5e1;
+}
