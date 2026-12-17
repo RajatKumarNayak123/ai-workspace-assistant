@@ -6,6 +6,9 @@ AI Workspace Assistant is a full-stack web application that combines conversatio
 
 The application is designed with a separated frontend/backend architecture and supports authentication, workspace-level data isolation, document processing, vector search, hybrid retrieval, reranking, conversation persistence, notifications, password recovery, and AI-generated images.
 
+**Live Demo:** https://ai-workspace-assistant-alpha.vercel.app/
+**GitHub:** https://github.com/RajatKumarNayak123/ai-workspace-assistant
+
 ---
 
 ## ✨ Key Features
@@ -420,41 +423,46 @@ LangGraph provides structured orchestration for the AI workflow and keeps the pr
 ---
 
 
-## ☁️ AWS Deployment
+## ☁️ Production Deployment
 
-The application is deployed on an AWS EC2 instance running Amazon Linux 2023.
+The application uses a separated frontend and backend deployment architecture.
 
 ### Deployment Architecture
 
 ```text
-Internet
-   │
-   ├── Frontend :3000
-   │       │
-   │       ▼
-   │   Next.js Application
-   │
-   └── Backend :8000
-           │
-           ▼
-       FastAPI Application
-           │
-           ├── MySQL Database
-           ├── Chroma Vector Store
-           └── Gemini API
+Users
+  |
+  v
+Vercel
+  |
+  +-- Next.js Frontend
+          |
+          v
+      AWS EC2
+          |
+          +-- FastAPI Backend
+                  |
+                  +-- MySQL Database
+                  +-- Chroma Vector Store
+                  +-- Gemini API
 ```
 
-The frontend and backend run as Linux systemd services so that both applications start automatically and restart if a process stops.
+### Frontend
+- Vercel
+- Next.js production deployment
+- Live URL: https://ai-workspace-assistant-alpha.vercel.app/
 
-- AWS EC2
-- Amazon Linux 2023
-- Python 3.11 virtual environment
-- Node.js / Next.js production server
+### Backend
+- AWS EC2 (Amazon Linux 2023)
+- Python virtual environment
 - FastAPI + Uvicorn
-- MySQL
 - systemd process management
-- Frontend port: `3000`
 - Backend port: `8000`
+
+### AI and Data Services
+- MySQL database
+- Chroma vector store
+- Google Gemini API
 
 ---
 
@@ -838,6 +846,7 @@ A portfolio project demonstrating full-stack development, AI integration, RAG ar
 
 ### Repository
 
+**Live Demo:** https://ai-workspace-assistant-alpha.vercel.app/
 [GitHub Repository](https://github.com/RajatKumarNayak123/ai-workspace-assistant)
 
 ---
